@@ -8,6 +8,16 @@ A small Windows GUI that sets a custom boot logo on supported Lenovo computers (
 
 [Coxxs/LogoDiy](https://github.com/Coxxs/LogoDiy) extracted the boot-logo feature from PC Manager. Its bundled `AIToolAPI.dll` registers the image with the older `SetLogDIYCRC` call. On at least one newer machine (Lenovo 83HM, Yoga Air 15s ILL9) the tool reported success but the BIOS discarded the logo (the "custom logo" flag read back as off). Lenovo PC Manager's current boot-logo module uses a newer `AIToolAPI.dll` that calls `SetLogDIYCheck` instead. This tool uses that newer DLL, and the logo applied correctly.
 
+## Which tool should I use?
+
+| | [Coxxs/LogoDiy](https://github.com/Coxxs/LogoDiy) (original) | This tool |
+|---|---|---|
+| Lenovo library call | `SetLogDIYCRC` (older `AIToolAPI.dll`) | `SetLogDIYCheck` (newer `AIToolAPI.dll`) |
+| Aimed at | **Older models** (about 2020-2022), e.g. Xiaoxin Pro 14 2021, Xiaoxin Air 14 2020, Legion Y9000P 2022, ThinkBook 14 G4+ IAP, IdeaPad 3 15ITL6 | **Newer models** whose BIOS rejects the older call |
+| Evidence | Its own tested-model list | One machine so far (83HM, Yoga Air 15s ILL9) |
+
+If you have an older model on the original's supported list, use the original LogoDiy: it is the tested option for those. If the original reports success but the logo never changes (check that the custom-logo flag in this tool's window is still on afterwards), try this tool. Lenovo's own PC Manager also keeps a blocklist of some 2021 models for the newer module, so this tool may not suit every older model. I have not tested it on older hardware.
+
 ## Use
 
 1. Download the release zip and extract it. Keep `BootLogoTool.exe` and `AIToolAPI.dll` together.
