@@ -1,6 +1,6 @@
 # Lenovo Boot Logo Tool
 
-A small Windows GUI that sets a custom boot logo on supported Lenovo laptops without installing Lenovo PC Manager.
+A small Windows GUI that sets a custom boot logo on supported Lenovo computers (laptops, and desktops/all-in-ones where the BIOS supports it) without installing Lenovo PC Manager.
 
 **This modifies BIOS settings and the EFI system partition. Use at your own risk. Keep the laptop on AC power.**
 
@@ -19,7 +19,7 @@ A small Windows GUI that sets a custom boot logo on supported Lenovo laptops wit
 ## Compatibility
 
 - Confirmed working: Lenovo 83HM (Yoga Air 15s ILL9), BIOS NYCN76WW, 2880x1800 panel.
-- Other models: untested. It talks to the BIOS through Lenovo's own library, so it should work on Lenovo models that Lenovo PC Manager's "boot screen customization" supports, but this is not guaranteed. Lenovo's tool list blocks a few older models (e.g. some 2021 Yoga 14s / Xiaoxin Pro 14 units), and the library fails to read the setting on unsupported BIOS. If the window says it could not read the BIOS logo setting, your machine is not supported.
+- Other models, including non-laptops (desktops, all-in-ones): untested, but the BIOS interface is not laptop-specific, so they should work if the BIOS supports the feature. It talks to the BIOS through Lenovo's own library, so it should work on Lenovo models that Lenovo PC Manager's "boot screen customization" supports, but this is not guaranteed. Lenovo's tool list blocks a few older models (e.g. some 2021 Yoga 14s / Xiaoxin Pro 14 units), and the library fails to read the setting on unsupported BIOS. If the window says it could not read the BIOS logo setting, your machine is not supported.
 - Windows only, 64-bit Windows with administrator rights. Secure Boot can stay on.
 - Reports for other models are welcome via issues.
 
@@ -32,6 +32,12 @@ Needs only the .NET Framework compiler that ships with Windows:
 ```
 
 Then place Lenovo's `AIToolAPI.dll` next to the exe. The release zip includes one; it comes from Lenovo PC Manager's boot-logo module and is Lenovo's property.
+
+## Third-party software and license
+
+The source code in this repository is MIT licensed (see `LICENSE`).
+
+`AIToolAPI.dll`, included in the release zip, is proprietary software that belongs to Lenovo (Lenovo (Beijing) Limited) and comes from Lenovo PC Manager's boot-logo module. It is **not** covered by the MIT license, is not part of this repository's source, and is redistributed here unmodified only so the tool works out of the box. All rights to it remain with Lenovo, and it is subject to Lenovo's own terms. If you prefer not to use the bundled copy, extract your own from Lenovo PC Manager and put it next to the exe. If you are a rights holder and want it removed from the release, open an issue.
 
 ## Credits
 
