@@ -1,8 +1,8 @@
-# Lenovo Boot Logo Tool
+﻿# Lenovo Boot Logo Tool
 
 A small Windows GUI that sets a custom boot logo on supported Lenovo computers (laptops, and desktops/all-in-ones where the BIOS supports it) without installing Lenovo PC Manager.
 
-**This modifies BIOS settings and the EFI system partition. Use at your own risk. Keep the laptop on AC power.**
+**This modifies BIOS settings and the EFI system partition. Use at your own risk. Keep the computer on AC power (on a laptop, plug in the charger).**
 
 ## Why this exists
 
